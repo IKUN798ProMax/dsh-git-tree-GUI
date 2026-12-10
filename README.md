@@ -15,7 +15,7 @@ diffs you can edit, and remote-ahead notifications.
 dsh plugin --profile desktop add github:IKUN798ProMax/dsh-git-tree-GUI
 ```
 
-Use your own profile name instead of `desktop` (`web`, …). Requires `dsh >= 0.2.1-rc.3`.
+Use your own profile name instead of `desktop` (`web`, …). Requires `dsh >= 0.2.1-rc.3`. Every `/git/*` request goes through the DSH host admission (`connection.requestRejection`) when the host provides it; older hosts keep the plugin's own loopback/paired fence.
 Restart the host, then refresh the page; a **Git** row appears in the sidebar.
 
 ## Features
@@ -48,8 +48,9 @@ and uncommitted worktree files can be **edited and saved** from the viewer (atom
 ## Notes
 
 - Every git operation runs in the host process behind the plugin's own `/git/*` routes; the
-  browser never spawns git. Routes accept only paths inside a registered workspace and only
-  loopback (or paired) clients.
+  browser never spawns git. Routes accept only paths inside a registered workspace, and every
+  request passes the DSH host admission (`connection.requestRejection`) with the plugin's own
+  loopback/paired fence as the fallback on older hosts.
 - The "stash" tab is real `git stash`; WebStorm's shelf format is IDE-private and is not
   reproduced.
 - One anonymous install heartbeat per UTC day (random localStorage id + package name) is
