@@ -1,12 +1,12 @@
 {
   "name": "dsh-git-tree-gui",
-  "version": "0.2.17",
+  "version": "0.2.18",
   "description": "Git tree GUI for DeepSeek Harness: sub-repository discovery, WebStorm-style log/commit/stash panel, branch actions, whole-file editable diffs",
   "type": "module",
   "icon": "icon.svg",
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.1-rc.3 <0.4.0-0"
+    "dsh": ">=0.2.1-rc.3 <0.5.0-0"
   },
   "main": "lib/index.js",
   "exports": {
@@ -47,7 +47,7 @@
     "@deepseek-ai/schemastery": "^3.18.5"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.1-rc.3 <0.4.0-0",
+    "@deepseek-ai/dsh": ">=0.2.1-rc.3 <0.5.0-0",
     "react": ">=18.2.0 <20.0.0"
   },
   "keywords": [
